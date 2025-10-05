@@ -1,0 +1,13 @@
+rules:
+  - name: "PDF Analyzer"
+    description: "Analyzes uploaded PDFs using the Responses API and file_search."
+    model: "gpt-4o-mini"
+    tools:
+      - type: "file_search"
+    env:
+      - "OPENAI_VECTOR_STORE_ID"
+    actions:
+      - match: "upload"
+        do: "vector_store.add_files"
+      - match: "ask"
+        do: "file_search.query"
